@@ -96,7 +96,10 @@ public abstract class PauseScreenMixin extends Screen
 		wurstOptionsButton = WurstClient.INSTANCE.getOtfs().wurstOptionsOtf
 			.buttonBuilder(this::openWurstOptions)
 			.bounds(buttonX, buttonY, buttonWidth, buttonHeight).build();
-		buttons.add(wurstOptionsButton);
+		// NeoForge port: ScreenWidgets returns a snapshot, so adding to it would
+		// only draw the logo (via onExtractRenderState) without a clickable widget.
+		// Register the button with the Screen itself.
+		addRenderableWidget(wurstOptionsButton);
 	}
 	
 	@Unique
