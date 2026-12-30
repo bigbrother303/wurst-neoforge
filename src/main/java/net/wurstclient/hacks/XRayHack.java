@@ -12,9 +12,8 @@ import java.util.Collections;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
-import net.fabricmc.loader.api.FabricLoader;
-import net.fabricmc.loader.api.ModContainer;
-import net.fabricmc.loader.api.metadata.ModMetadata;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforgespi.language.IModInfo;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.core.BlockPos;
@@ -239,8 +238,8 @@ public final class XRayHack extends Hack
 	 */
 	private String checkOptiFine()
 	{
-		Stream<String> mods = FabricLoader.getInstance().getAllMods().stream()
-			.map(ModContainer::getMetadata).map(ModMetadata::getId);
+		Stream<String> mods = ModList.get().getMods().stream()
+			.map(IModInfo::getModId);
 		
 		Pattern optifine = Pattern.compile("opti(?:fine|fabric).*");
 		

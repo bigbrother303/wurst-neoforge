@@ -1,110 +1,70 @@
-# Wurst Client v7
+# Wurst Client — Unofficial NeoForge Port (Minecraft 26.1.2)
 
-![Wurst Client logo](https://img.wimods.net/github.com/Wurst-Imperium/Wurst7?to=https://wurst.wiki/_media/logo/wurst_758x192.webp)
+This is an **unofficial NeoForge port** of [Wurst Client 7](https://github.com/Wurst-Imperium/Wurst7) (`v7.58-MC26.1.2`, upstream branch `26.1.2`, commit `4bb5441`) for **Minecraft 26.1.2 / NeoForge 26.1.2.130**.
 
-- **Downloads:** [https://www.wurstclient.net/download/](https://go.wimods.net/from/github.com/Wurst-Imperium/Wurst7?to=https%3A%2F%2Fwww.wurstclient.net%2Fdownload%2F%3Futm_source%3DGitHub%26utm_medium%3DWurst7%2Brepo)
+It is not affiliated with, reviewed by, or endorsed by Wurst-Imperium or Alexander01998.
 
-- **Installation guide:** [https://www.wurstclient.net/tutorials/how-to-install/](https://go.wimods.net/from/github.com/Wurst-Imperium/Wurst7?to=https%3A%2F%2Fwww.wurstclient.net%2Ftutorials%2Fhow-to-install%2F%3Futm_source%3DGitHub%26utm_medium%3DWurst7%2Brepo)
+- Upstream: https://github.com/Wurst-Imperium/Wurst7
+- License: **GPL-3.0-or-later** (see `LICENSE.txt`) — this port is released under the same license.
 
-- **Feature list:** [https://www.wurstclient.net/](https://go.wimods.net/from/github.com/Wurst-Imperium/Wurst7?to=https%3A%2F%2Fwww.wurstclient.net%2F%3Futm_source%3DGitHub%26utm_medium%3DWurst7%2Brepo)
+## Requirements
 
-- **Wiki:** [https://wurst.wiki/](https://go.wimods.net/from/github.com/Wurst-Imperium/Wurst7?to=https%3A%2F%2Fwurst.wiki%2F%3Futm_source%3DGitHub%26utm_medium%3DWurst7%2Brepo)
+- Minecraft **26.1.2**
+- NeoForge **26.1.2.97+** (tested with 26.1.2.130)
+- Java **25**
 
-- **Forum:** [https://wurstforum.net/](https://go.wimods.net/from/github.com/Wurst-Imperium/Wurst7?to=https%3A%2F%2Fwurstforum.net%2F%3Futm_source%3DGitHub%26utm_medium%3DWurst7%2Brepo)	
+## Build
 
-- **Twitter/X:** [https://x.com/Wurst_Imperium](https://go.wimods.net/from/github.com/Wurst-Imperium/Wurst7?to=https://x.com/Wurst_Imperium)
-
-- **YouTube:** [https://www.youtube.com/@Alexander01998](https://go.wimods.net/from/github.com/Wurst-Imperium/Wurst7?to=https://www.youtube.com/@Alexander01998)
-
-- **Donations/Perks:** [https://ko-fi.com/wurst](https://go.wimods.net/from/github.com/Wurst-Imperium/Wurst7?to=https://ko-fi.com/wurst)
-
-## Installation
-
-Wurst 7 can be installed just like any other Fabric mod. Here are the basic installation steps:
-
-1. Run the Fabric installer.
-2. Add the Wurst Client and Fabric API to your mods folder.
-
-Please refer to the [full Wurst 7 installation guide](https://go.wimods.net/from/github.com/Wurst-Imperium/Wurst7?to=https%3A%2F%2Fwww.wurstclient.net%2Ftutorials%2Fhow-to-install%2F%3Futm_source%3DGitHub%26utm_medium%3DWurst7%2Brepo) if you need more detailed instructions or run into any problems.
-
-Also, this should be obvious, but you do need to have a licensed copy of Minecraft Java Edition in order to use Wurst. Wurst is a cheat client, not a pirate client.
-
-## Development Setup
-
-> [!IMPORTANT]
-> Make sure you have [Java Development Kit 25](https://adoptium.net/temurin/releases?version=25&os=any&arch=any) installed. It won't work with other versions.
-
-### Development using Eclipse
-
-1. Clone the repository:
-
-   ```pwsh
-   git clone https://github.com/Wurst-Imperium/Wurst7.git
-   cd Wurst7
-   ```
-
-2. Generate the sources:
-
-   ```pwsh
-   ./gradlew genSources genEclipseRuns
-   ```
-
-3. In Eclipse, go to `Import...` > `Gradle` > `Existing Gradle Project` and select this project.
-
-4. **Optional:** Right-click on the project and select `Properties` > `Java Code Style`. Then under `Clean Up`, `Code Templates`, `Formatter`, import the respective files in the `codestyle` folder.
-
-### Development using VSCode / Cursor
-
-> [!TIP]
-> You'll probably want to install the [Extension Pack for Java](https://go.wimods.net/from/github.com/Wurst-Imperium/Wurst7?to=https%3A%2F%2Fmarketplace.visualstudio.com%2Fitems%3FitemName%3Dvscjava.vscode-java-pack) to make development easier.
-
-1. Clone the repository:
-
-   ```pwsh
-   git clone https://github.com/Wurst-Imperium/Wurst7.git
-   cd Wurst7
-   ```
-
-2. Generate the sources:
-
-   ```pwsh
-   ./gradlew genSources vscode
-   ```
-
-3. Open the `Wurst7` folder in VSCode / Cursor.
-
-4. **Optional:** In the VSCode settings, set `java.format.settings.url` to `https://raw.githubusercontent.com/Wurst-Imperium/Wurst7/master/codestyle/formatter.xml` and `java.format.settings.profile` to `Wurst-Imperium`.
-
-### Development using IntelliJ IDEA
-
-I don't use or recommend IntelliJ, but the commands to run would be:
-
-```pwsh
-git clone https://github.com/Wurst-Imperium/Wurst7.git
-cd Wurst7
-./gradlew genSources ideaSyncTask --no-configuration-cache
+```bash
+./gradlew jar
+# output: build/libs/wurst-neoforge-7.58-neoforge.jar
 ```
 
-**Note:** IntelliJ IDEA is [not yet compatible](https://github.com/FabricMC/fabric-loom/issues/1349) with Gradle's configuration cache. You will run into issues.
+Uses [ModDevGradle](https://github.com/neoforged/ModDevGradle) 2.0.152 (no Fabric Loom, no Fabric API). 
+The mod is installed like any NeoForge mod: drop the jar into the instance's `mods/` folder.
 
-Possible workarounds:
-- Turn off args files ([this setting](https://i.imgur.com/zHqIOYg.png)). Won't work for some users because of a command length limit.
-- Add `--no-configuration-cache` to all of your Gradle commands.
+## What was changed to port Wurst to NeoForge
 
-## Contributing
+Wurst's Fabric API surface is tiny (16 files). Most of the port is wiring:
 
-Please always [contact me](https://go.wimods.net/from/github.com/Wurst-Imperium/Wurst7?to=https%3A%2F%2Fwww.wurstclient.net%2Fcontact%2F%3Futm_source%3DGitHub%26utm_medium%3DWurst7%2Brepo) before opening a Pull Request. Any method works. That way we can discuss your ideas early and avoid wasting your time working on unwanted features or having to make lots of changes later.
+**Build / metadata**
+- Fabric Loom → **ModDevGradle 2.0.152**, Java 25, NeoForge `26.1.2.130`.
+- `fabric.mod.json` → `META-INF/neoforge.mods.toml` (`modId=wurst`, `[[mixins]] config="wurst.mixins.json"`).
+- `wurst.accesswidener` (48 entries) → `META-INF/accesstransformer.cfg`.
+- Removed the 2 Fabric **Indigo** XRay mixins (`xray.indigo.*`) and their entries in `wurst.mixins.json` (NeoForge has no Indigo renderer).
+- Removed the upstream Fabric-only test/gametest sources and CI.
 
-We also have [contributing guidelines](https://go.wimods.net/from/github.com/Wurst-Imperium/Wurst7?to=https://github.com/Wurst-Imperium/Wurst7/blob/master/CONTRIBUTING.md) to help you get started.
+**Initialization**
+- `WurstInitializer` is now a NeoForge `@Mod("wurst")`. NeoForge constructs mods *before* `Minecraft.getInstance()` exists, so Wurst's own `initialize()` is deferred to the beginning of `Minecraft.runTick` via `MinecraftMixin` (equivalent to Fabric's entrypoint timing). Calling it earlier in `net.neoforged.fml.common.Mod`'s constructor throws an NPE (gameDirectory is null).
 
-## Translations
+**Fabric API → NeoForge / vanilla replacements**
+| Fabric API | Replacement |
+|---|---|
+| `Screens.getWidgets(screen)` | `ScreenWidgets.getWidgets(screen)` (`screen.children()`, returns a **mutable** ArrayList — Wurst adds buttons to it) |
+| `ClientLevelEvents.AFTER_CLIENT_LEVEL_CHANGE` | `NewChunksHack`: level-change check in `onUpdate`; `PlausibleAnalytics`: `NeoForge.EVENT_BUS` `ClientPlayerNetworkEvent.LoggingIn` |
+| `ClientLoginConnectionEvents.INIT` | `NeoForge.EVENT_BUS` `ClientPlayerNetworkEvent.LoggingIn` |
+| `FabricLoader` / `ModContainer` / `ModMetadata` / `VersionPredicate` | `ModList` / `IModInfo` / simple version check (`BBEModCompat`) |
+| `ModInitializer` | `@Mod` + deferred init (see above) |
 
-To enable translations in-game, go to Wurst Options > Translations > ON.
+**Mixin fixes for NeoForge-patched Minecraft**
+- `antiwaterpush.EntityMixin`: NeoForge rewrote `Entity.updateFluidInteraction()` (it calls `IEntityExtension.isPushedByFluid(FluidType)`, which delegates to `Entity.isPushedByFluid()`), so the old `@WrapOperation` target no longer exists. Changed to `@Inject(method = "isPushedByFluid()Z", at = @At("HEAD"), cancellable = true)`.
+- `AutoStealHack.slotClicked`: the access transformer for `AbstractContainerScreen.slotClicked` breaks NeoForge's recompile of vanilla (`slotClicked` overrides with weaker access), so it is accessed via a `@Shadow` + `ISlotClick` mixin interface instead of an AT entry.
+- `AltManagerScreen.ListGui.clearEntries()`: `protected` → `public` (NeoForge/vanilla parent method is public).
 
-The preferred way to submit translations is through a Pull Request here on GitHub. The translation files are located in [this folder](https://go.wimods.net/from/github.com/Wurst-Imperium/Wurst7?to=https://github.com/Wurst-Imperium/Wurst7/tree/master/src/main/resources/assets/wurst/translations).
+## Known issues / notes
 
-Names of features (hacks/commands/etc.) should always be kept in English. This ensures that everyone can use the same commands, keybinds, etc. regardless of their language setting. It also makes it easier to communicate with someone who uses Wurst in a different language.
+- **ModernFix 5.29.2+mc26.1.2**: two of its mixins target methods/descriptors that do not exist in 26.1.2 and crash when the target class is loaded (`BatMixin` → `Bat.isHalloween`, `RecipeManagerMixin` → `apply(Map, ...)`). If you use ModernFix, disable them in `config/modernfix-mixins.properties`:
+  ```
+  mixin.perf.ticking_chunk_alloc=false
+  mixin.perf.datapack_reload_exceptions=false
+  ```
+  (or remove ModernFix).
+- Tested with Sodium 0.9.2 + Sodium Extra 0.9.5 and Iris 1.11.4 without issues. Wurst's XRay mixins for Sodium were written against Sodium 0.9.4; the target classes exist in 0.9.2, X-Ray reported working by a tester.
+- Wurst's update checker calls the GitHub API and may log a 403 (rate limit) in chat — harmless.
+- Plausible telemetry is untouched (upstream default, can be disabled in Wurst settings).
+- Mod optional/all mod-file listing: only client-side.
 
-## License
+## Credits
 
-This code is licensed under the GNU General Public License v3. **You can only use this code in open-source clients that you release under the same license! Using it in closed-source/proprietary clients is not allowed!**
+All original code © Wurst-Imperium and contributors, licensed GPL-3.0-or-later.
+This NeoForge port is a community modification of the upstream `26.1.2` branch.

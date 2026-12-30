@@ -9,7 +9,6 @@ package net.wurstclient.other_features;
 
 import java.net.URI;
 
-import net.fabricmc.fabric.api.client.networking.v1.ClientLoginConnectionEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientHandshakePacketListenerImpl;
 import net.minecraft.client.multiplayer.ClientPacketListener;
@@ -27,6 +26,8 @@ import net.wurstclient.DontBlock;
 import net.wurstclient.SearchTags;
 import net.wurstclient.events.ChatInputListener;
 import net.wurstclient.events.UpdateListener;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.wurstclient.other_feature.OtherFeature;
 import net.wurstclient.settings.CheckboxSetting;
 import net.wurstclient.util.ChatUtils;
@@ -52,7 +53,8 @@ public final class NoChatReportsOtf extends OtherFeature
 		super("NoChatReports", "description.wurst.other_feature.nochatreports");
 		addSetting(disableSignatures);
 		
-		ClientLoginConnectionEvents.INIT.register(this::onLoginStart);
+		NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingIn.class,
+			e -> EVENTS.add(UpdateListener.class, NoChatReportsOtf.this));
 		EVENTS.add(ChatInputListener.class, this);
 	}
 	
@@ -104,12 +106,6 @@ public final class NoChatReportsOtf extends OtherFeature
 			"The server is refusing to let you chat without enabling chat reports. Click \u00a7nhere\u00a7r to learn more.")
 			.withStyle(
 				s -> s.withClickEvent(clickEvent).withHoverEvent(hoverEvent)));
-	}
-	
-	private void onLoginStart(ClientHandshakePacketListenerImpl handler,
-		Minecraft client)
-	{
-		EVENTS.add(UpdateListener.class, NoChatReportsOtf.this);
 	}
 	
 	public GuiMessageTag modifyIndicator(Component message,

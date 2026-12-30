@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="GPL-3.0-or-later"
+issueTrackerURL="https://github.com/Wurst-Imperium/Wurst7/issues"
+
+[[mods]]
+modId="wurst"
+version="${version}"
+displayName="Wurst Client (NeoForge port)"
+authors="Alexander01998 (NeoForge port)"
+description='''Wurst Client - unofficial NeoForge port of the open-source Wurst 7 client (GPL-3.0-or-later).'''
+
+[[mixins]]
+config="wurst.mixins.json"
+
+[[dependencies.wurst]]
+    modId="neoforge"
+    type="required"
+    versionRange="[26.1.2.97,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.wurst]]
+    modId="minecraft"
+    type="required"
+    versionRange="[26.1.2,26.2)"
+    ordering="NONE"
+    side="BOTH"

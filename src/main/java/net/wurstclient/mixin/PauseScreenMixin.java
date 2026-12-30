@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import net.fabricmc.fabric.api.client.screen.v1.Screens;
+import net.wurstclient.util.ScreenWidgets;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
@@ -62,7 +62,7 @@ public abstract class PauseScreenMixin extends Screen
 	@Unique
 	private void addWurstOptionsButton()
 	{
-		List<AbstractWidget> buttons = Screens.getWidgets(this);
+		List<AbstractWidget> buttons = ScreenWidgets.getWidgets(this);
 		
 		// Fallback position
 		int buttonX = width / 2 - 102;
@@ -102,7 +102,7 @@ public abstract class PauseScreenMixin extends Screen
 	@Unique
 	private void hideFeedbackReportAndServerLinksButtons()
 	{
-		for(AbstractWidget button : Screens.getWidgets(this))
+		for(AbstractWidget button : ScreenWidgets.getWidgets(this))
 			if(isTrKey(button, "menu.sendFeedback")
 				|| isTrKey(button, "menu.reportBugs")
 				|| isTrKey(button, "menu.feedback")
@@ -115,7 +115,7 @@ public abstract class PauseScreenMixin extends Screen
 	{
 		// Check if there are any buttons in the way
 		ArrayList<AbstractWidget> buttonsInTheWay = new ArrayList<>();
-		for(AbstractWidget button : Screens.getWidgets(this))
+		for(AbstractWidget button : ScreenWidgets.getWidgets(this))
 		{
 			if(button.getRight() < x || button.getX() > x + width
 				|| button.getBottom() < y || button.getY() > y + height)

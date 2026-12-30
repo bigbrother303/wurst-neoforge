@@ -15,7 +15,7 @@ import java.util.function.Predicate;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLevelEvents;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biomes;
@@ -94,6 +94,7 @@ public final class NewChunksHack extends Hack
 		new NewChunksReasonsRenderer(drawDistance);
 	
 	private RegionPos lastRegion;
+	private ClientLevel lastLevel;
 	
 	public NewChunksHack()
 	{
@@ -110,8 +111,6 @@ public final class NewChunksHack extends Hack
 		addSetting(oldChunksColor);
 		addSetting(logChunks);
 		
-		ClientLevelEvents.AFTER_CLIENT_LEVEL_CHANGE
-			.register((client, level) -> reset());
 	}
 	
 	@Override
@@ -153,6 +152,12 @@ public final class NewChunksHack extends Hack
 	@Override
 	public void onUpdate()
 	{
+		if(MC.level != lastLevel)
+		{
+			lastLevel = MC.level;
+			reset();
+		}
+		
 		renderer.closeBuffers();
 		
 		Show showSetting = show.getSelected();

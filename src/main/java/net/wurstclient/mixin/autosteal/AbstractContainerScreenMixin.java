@@ -20,11 +20,15 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.client.gui.screens.inventory.ShulkerBoxScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.Slot;
 import net.wurstclient.WurstClient;
+import net.wurstclient.mixinterface.ISlotClick;
 import net.wurstclient.hacks.AutoStealHack;
 
 @Mixin(AbstractContainerScreen.class)
 public abstract class AbstractContainerScreenMixin extends Screen
+	implements ISlotClick
 {
 	@Shadow
 	@Final
@@ -37,6 +41,17 @@ public abstract class AbstractContainerScreenMixin extends Screen
 	private AbstractContainerScreenMixin(WurstClient wurst, Component title)
 	{
 		super(title);
+	}
+	
+	@Shadow
+	protected abstract void slotClicked(Slot slot, int slotIndex, int button,
+		ContainerInput input);
+	
+	@Override
+	public void wurst$slotClicked(Slot slot, int slotIndex, int button,
+		ContainerInput input)
+	{
+		slotClicked(slot, slotIndex, button, input);
 	}
 	
 	@Inject(method = "init()V", at = @At("TAIL"))

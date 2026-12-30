@@ -14,7 +14,7 @@ import java.util.TreeMap;
 
 import org.lwjgl.glfw.GLFW;
 
-import net.fabricmc.fabric.api.client.screen.v1.Screens;
+import net.wurstclient.util.ScreenWidgets;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -141,7 +141,7 @@ public class NavigatorRemoveKeybindScreen extends NavigatorScreen
 		int bgx2 = middleX + 154;
 		int bgy1 = 60;
 		int bgy2 = height - 43;
-		boolean noButtons = Screens.getWidgets(this).isEmpty();
+		boolean noButtons = ScreenWidgets.getWidgets(this).isEmpty();
 		int bgy3 = bgy2 - (noButtons ? 0 : 24);
 		
 		extractor.enableScissor(bgx1, bgy1, bgx2, bgy3);
@@ -198,7 +198,7 @@ public class NavigatorRemoveKeybindScreen extends NavigatorScreen
 		extractor.disableScissor();
 		
 		// buttons below scissor box
-		for(AbstractWidget button : Screens.getWidgets(this))
+		for(AbstractWidget button : ScreenWidgets.getWidgets(this))
 		{
 			// positions
 			int x1 = button.getX();

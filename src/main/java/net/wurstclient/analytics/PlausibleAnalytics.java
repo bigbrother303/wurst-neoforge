@@ -23,12 +23,11 @@ import org.slf4j.LoggerFactory;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLevelEvents;
-import net.fabricmc.loader.api.FabricLoader;
-import net.fabricmc.loader.api.ModContainer;
-import net.fabricmc.loader.api.Version;
-import net.fabricmc.loader.api.metadata.ModMetadata;
 import net.minecraft.client.Minecraft;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.resources.language.LanguageManager;
@@ -80,15 +79,16 @@ public final class PlausibleAnalytics
 		Thread.ofPlatform().daemon().name("Plausible")
 			.start(this::runBackgroundLoop);
 		
-		ClientLevelEvents.AFTER_CLIENT_LEVEL_CHANGE
-			.register(this::onWorldChange);
+		NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingIn.class,
+			this::onWorldChange);
 	}
 	
 	private String getVersion(String modId)
 	{
-		return FabricLoader.getInstance().getModContainer(modId)
-			.map(ModContainer::getMetadata).map(ModMetadata::getVersion)
-			.map(Version::toString).orElse(null);
+		if("minecraft".equals(modId))
+			return "26.1.2";
+		return ModList.get().getModContainerById(modId)
+			.map(c -> c.getModInfo().getVersion().toString()).orElse(null);
 	}
 	
 	private String getShortVersion(String modId)
@@ -100,8 +100,9 @@ public final class PlausibleAnalytics
 		return version;
 	}
 	
-	private void onWorldChange(Minecraft client, ClientLevel world)
+	private void onWorldChange(ClientPlayerNetworkEvent.LoggingIn event)
 	{
+		Minecraft client = Minecraft.getInstance();
 		sessionProp("language", getLanguage(client));
 		sessionProp("game_type", getGameType(client));
 		pageview("/in-game");
@@ -139,7 +140,7 @@ public final class PlausibleAnalytics
 	
 	private boolean isDebugMode()
 	{
-		return FabricLoader.getInstance().isDevelopmentEnvironment()
+		return !FMLEnvironment.isProduction()
 			|| System.getProperty("fabric.client.gametest") != null;
 	}
 	

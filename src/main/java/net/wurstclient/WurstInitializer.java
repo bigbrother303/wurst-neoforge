@@ -7,24 +7,35 @@
  */
 package net.wurstclient;
 
-import net.fabricmc.api.ModInitializer;
+import net.minecraft.client.Minecraft;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.common.NeoForge;
 
-public final class WurstInitializer implements ModInitializer
+@Mod("wurst")
+public final class WurstInitializer
 {
 	private static boolean initialized;
 	
-	@Override
-	public void onInitialize()
+	public WurstInitializer()
 	{
-		// This code runs as soon as Minecraft is in a mod-load-ready state.
-		// However, some things (like resources) may still be uninitialized.
-		// Proceed with mild caution.
-		
+		// NeoForge constructs mods before Minecraft.getInstance() exists
+		// (Fabric's entrypoint runs later), so defer Wurst's own
+		// initialization until the first client tick.
+		NeoForge.EVENT_BUS.addListener(ClientTickEvent.Pre.class,
+			e -> tryInitialize());
+	}
+	
+	public static void tryInitialize()
+	{
 		if(initialized)
-			throw new RuntimeException(
-				"WurstInitializer.onInitialize() ran twice!");
+			return;
 		
-		WurstClient.INSTANCE.initialize();
+		Minecraft mc = Minecraft.getInstance();
+		if(mc == null)
+			return;
+		
 		initialized = true;
+		WurstClient.INSTANCE.initialize();
 	}
 }

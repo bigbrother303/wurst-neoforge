@@ -28,7 +28,7 @@ import org.lwjgl.glfw.GLFW;
 import com.google.gson.JsonObject;
 
 import it.unimi.dsi.fastutil.booleans.BooleanConsumer;
-import net.fabricmc.fabric.api.client.screen.v1.Screens;
+import net.wurstclient.util.ScreenWidgets;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -499,7 +499,7 @@ public final class AltManagerScreen extends Screen
 	private void renderButtonTooltip(GuiGraphicsExtractor extractor, int mouseX,
 		int mouseY)
 	{
-		for(AbstractWidget button : Screens.getWidgets(this))
+		for(AbstractWidget button : ScreenWidgets.getWidgets(this))
 		{
 			if(!button.isHoveredOrFocused())
 				continue;
@@ -648,7 +648,7 @@ public final class AltManagerScreen extends Screen
 		
 		// This method sets selected to null without calling setSelected().
 		@Override
-		protected void clearEntries()
+		public void clearEntries()
 		{
 			super.clearEntries();
 			updateAltButtons();

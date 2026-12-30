@@ -7,33 +7,20 @@
  */
 package net.wurstclient.util;
 
-import net.fabricmc.loader.api.FabricLoader;
-import net.fabricmc.loader.api.ModContainer;
-import net.fabricmc.loader.api.VersionParsingException;
-import net.fabricmc.loader.api.metadata.ModMetadata;
-import net.fabricmc.loader.api.metadata.version.VersionPredicate;
+import net.neoforged.fml.ModList;
 
 public enum BBEModCompat
 {
 	;
 	
-	private static final VersionPredicate BROKEN_BBE_VERSIONS;
-	static
-	{
-		try
-		{
-			BROKEN_BBE_VERSIONS = VersionPredicate.parse(">=1.3.2 <1.3.4");
-			
-		}catch(VersionParsingException e)
-		{
-			throw new ExceptionInInitializerError(e);
-		}
-	}
-	
 	public static boolean isBrokenBBEInstalled()
 	{
-		return FabricLoader.getInstance().getModContainer("betterblockentities")
-			.map(ModContainer::getMetadata).map(ModMetadata::getVersion)
-			.map(BROKEN_BBE_VERSIONS::test).orElse(false);
+		ModList modList = ModList.get();
+		if(modList == null)
+			return false;
+		return modList.getModContainerById("betterblockentities")
+			.map(c -> c.getModInfo().getVersion().toString())
+			.map(v -> v.startsWith("1.3.2") || v.startsWith("1.3.3"))
+			.orElse(false);
 	}
 }

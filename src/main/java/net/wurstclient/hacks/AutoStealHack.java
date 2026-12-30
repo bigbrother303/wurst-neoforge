@@ -18,6 +18,7 @@ import net.wurstclient.SearchTags;
 import net.wurstclient.hack.Hack;
 import net.wurstclient.settings.CheckboxSetting;
 import net.wurstclient.settings.SliderSetting;
+import net.wurstclient.mixinterface.ISlotClick;
 import net.wurstclient.settings.SliderSetting.ValueDisplay;
 
 @SearchTags({"auto steal", "ChestStealer", "chest stealer",
@@ -87,7 +88,7 @@ public final class AutoStealHack extends Hack
 				if(MC.screen == null)
 					break;
 				
-				screen.slotClicked(slot, slot.index, 0,
+				((ISlotClick)screen).wurst$slotClicked(slot, slot.index, 0,
 					ContainerInput.QUICK_MOVE);
 				
 			}catch(InterruptedException e)

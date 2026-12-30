@@ -9,9 +9,8 @@ package net.wurstclient.mixin.antiwaterpush;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import net.minecraft.world.entity.Entity;
 import net.wurstclient.WurstClient;
@@ -22,18 +21,19 @@ public abstract class EntityMixin
 	/**
 	 * Prevents fluid currents from pushing the local player while AntiWaterPush
 	 * is enabled.
+	 *
+	 * NeoForge 26.1.2 rewrote Entity.updateFluidInteraction() to call
+	 * IEntityExtension.isPushedByFluid(FluidType), whose default implementation
+	 * delegates to Entity.isPushedByFluid(). Injecting at the head of
+	 * isPushedByFluid() therefore restores the original Fabric behaviour.
 	 */
-	@WrapOperation(method = "updateFluidInteraction()Z",
-		at = @At(value = "INVOKE",
-			target = "Lnet/minecraft/world/entity/Entity;isPushedByFluid()Z",
-			ordinal = 0))
-	private boolean wrapUpdateFluidInteractionIsPushedByFluid(Entity instance,
-		Operation<Boolean> original)
+	@Inject(method = "isPushedByFluid()Z", at = @At("HEAD"),
+		cancellable = true)
+	private void onIsPushedByFluid(CallbackInfoReturnable<Boolean> cir)
 	{
-		if(instance == WurstClient.MC.player
+		Entity self = (Entity)(Object)this;
+		if(self == WurstClient.MC.player
 			&& WurstClient.INSTANCE.getHax().antiWaterPushHack.isEnabled())
-			return false;
-		
-		return original.call(instance);
+			cir.setReturnValue(false);
 	}
 }
